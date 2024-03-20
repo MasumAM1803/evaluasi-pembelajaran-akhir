@@ -1,4 +1,4 @@
-const generateRandomStringSync = require('./utils');
+const { generateRandomStringSync } = require('./utils');
  
 describe('generateRandomStringSync function', () => {
   test('when given by invalid type, it should throw an error', () => {
