@@ -5,3 +5,10 @@
  */
 
 // Tulis jawaban di bawah ini
+const os = require('os');
+const platform = os.platform();
+console.log(platform)
+
+setTimeout(() => {
+    process.exit(1);
+  }, 5000);

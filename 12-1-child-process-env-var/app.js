@@ -11,10 +11,17 @@
  */
 
 // Tulis kode impor di bawah ini
+const { spawn, exec } = require('child_process');
 
 function main(myEnvVar) {
   // Tulis jawaban Anda di bawah ini
-  
+  const options = {
+    env: {
+      MY_ENV_VAR: myEnvVar
+    }
+  };
+  const childProcess = spawn(process.execPath, ['run-me.js'], options);
+  return childProcess.stdout;
 }
 
 module.exports = main;

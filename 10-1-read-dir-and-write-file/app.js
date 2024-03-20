@@ -14,10 +14,43 @@
  */
 
 const fs = require('fs');
+const { Readable } = require('stream');
+// const { Transform, pipeline } = require('stream');
+const path = require('path');
+
+// function createTransformUpperCase() {
+//   return new Transform({
+//     transform(chunk, encoding, callback) {
+//       this.push(chunk.toString().toUpperCase());
+//       callback();
+//     }
+//   });
+// }
 
 function readDirAndWriteFile() {
-  // Tulis jawaban di bawah ini
-  
+  fs.opendir(__dirname, (error, dir) => {
+    if (error) throw error;
+
+    const files = []
+    const readable = Readable.from(dir);
+    const writable = fs.createWriteStream(path.resolve('out.txt'));
+
+    readable.on('data', (file) => {
+      console.log(file)
+      const editedChunk = file.name + ','
+      files.push(editedChunk)
+      writable.write(editedChunk);
+    });
+
+    readable.on('end', () => {
+      writable.end();
+      console.log('fs.opendir + Readable:', files.sort());
+    });
+
+    writable.on('finish', () => {
+      console.log('selesai')
+    })
+  });
 }
 
 readDirAndWriteFile();

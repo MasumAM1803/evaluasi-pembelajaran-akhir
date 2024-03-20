@@ -12,5 +12,9 @@
 const { spawn } = require('child_process');
 
 function main(command, args) {
-  return spawn();
+  const options = {
+    stdio: ['ignore', 'inherit', 'pipe']
+  }
+  const result = spawn(command, args, options)
+  return result;
 }

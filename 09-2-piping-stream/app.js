@@ -15,3 +15,16 @@ const { createReadable, createWritable } = require('./utils');
 
 const alphabet = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j'];
 
+const { pipeline } = require('stream');
+
+const readable = createReadable(alphabet);
+const writable = createWritable('output.txt');
+
+pipeline(readable, writable, (error) => {
+  if (error) {
+    console.error('Pipeline failed.', error);
+    return;
+  }
+
+  console.log('Pipeline succeeded.');
+});
