@@ -18,6 +18,7 @@ describe('generateRandomString function', () => {
   test('when given by a valid type, it should return a data object', (done) => {
     generateRandomString(3, (error, data) => {
       expect(error).toBeNull();
+      expect(typeof data).toBe('string')
       expect(data.length).toBe(3)
       done();
     });
