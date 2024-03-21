@@ -14,42 +14,25 @@
  */
 
 const fs = require('fs');
-const { Readable } = require('stream');
-// const { Transform, pipeline } = require('stream');
 const path = require('path');
-
-// function createTransformUpperCase() {
-//   return new Transform({
-//     transform(chunk, encoding, callback) {
-//       this.push(chunk.toString().toUpperCase());
-//       callback();
-//     }
-//   });
-// }
+const { Readable } = require('stream');
 
 function readDirAndWriteFile() {
   fs.opendir(__dirname, (error, dir) => {
     if (error) throw error;
-
-    const files = []
+    const listDirName = fs.readdirSync(__dirname).filter((file) => fs.statSync(path.join(__dirname, file)).isDirectory());
     const readable = Readable.from(dir);
     const writable = fs.createWriteStream(path.resolve('out.txt'));
 
-    readable.on('data', (file) => {
-      console.log(file)
-      const editedChunk = file.name + ','
-      files.push(editedChunk)
-      writable.write(editedChunk);
-    });
-
-    readable.on('end', () => {
-      writable.end();
-      console.log('fs.opendir + Readable:', files.sort());
-    });
+    listDirName.map((val) => {
+      writable.write(listDirName[listDirName.length-1] === val ? val : val+',');
+    })
 
     writable.on('finish', () => {
       console.log('selesai')
-    })
+    });
+    writable.end();
+
   });
 }
 
